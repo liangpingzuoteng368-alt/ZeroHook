@@ -195,7 +195,13 @@ using System.Runtime.Versioning;
     $resPath = Join-Path $tempDir "ZeroHook.Properties.Resources.resources"
     $rw = New-Object System.Resources.ResourceWriter($resPath)
     try {
+        $uiJsonPath = Join-Path $PSScriptRoot "i18n\ja-JP.json"
+        if (-not (Test-Path -LiteralPath $uiJsonPath -PathType Leaf)) {
+            throw "Missing i18n\ja-JP.json (Japanese UI strings)."
+        }
+        $uiJson = [System.IO.File]::ReadAllText($uiJsonPath, $utf8NoBom)
         $rw.AddResource("MainScript", $content)
+        $rw.AddResource("UiStringsJa", $uiJson)
         $rw.AddResource("AppIcon", [System.IO.File]::ReadAllBytes($iconFile))
         $rw.Generate()
     } finally {

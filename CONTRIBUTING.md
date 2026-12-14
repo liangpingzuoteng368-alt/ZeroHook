@@ -14,7 +14,7 @@ Changes must follow ZeroHook's core principles:
 ## Code Requirements (`ZeroHook.ps1` and `launcher/`)
 
 - **Windows PowerShell 5.1 compatible:** do not use PowerShell 7-only syntax (`??`, `&&`, `||`, ternary `? :`, or .NET Core-only APIs without a .NET Framework 4.8 path).
-- **Encoding and line endings:** keep `ZeroHook.ps1` and files under `launcher/` **ASCII-only** with **CRLF** line endings.
+- **Encoding and line endings:** keep `ZeroHook.ps1` and files under `launcher/` **ASCII-only** with **CRLF** line endings. Japanese UI text lives in `i18n/ja-JP.json` (UTF-8 with BOM) and is applied at display time. Do not put non-ASCII text in `ZeroHook.ps1`. Launcher strings that users see may use `\u` escapes so the C# stays ASCII.
 - **Headless branch ordering:** any function called by `-AutoBlock`, `-RgbTest`, or `-ReapplyLaunchers` must be defined **above** those top-level branches in `ZeroHook.ps1`.
 - **Windows Defender (AMSI) safety:** keep diagnostic logging on standard PowerShell cmdlets and avoid patterns previously flagged by Defender AMSI (`[IO.File]::AppendAllText` in diagnostic log writers, `$ProgressPreference = 'SilentlyContinue'`, `Schedule.Service` COM, or `[IO.File]::GetAccessControl`).
 - **Keep scope tight:** one clear fix or feature per pull request, tested on a real Windows 10/11 machine.

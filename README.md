@@ -1,5 +1,7 @@
 # ZeroHook
 
+> **日本語版 (非公式フォーク):** 画面の文言は日本語です。使い方は [README.ja.md](README.ja.md)。更新確認は `liangpingzuoteng368-alt/ZeroHook` だけを見ます。公式の英語版リリースでは上書きされません。
+
 [Download the latest release](https://github.com/GS-ZeroHook/ZeroHook/releases/latest) · [Discord](https://discord.gg/ultraplace) · [Documentation](docs/ZeroHook-Documentation.pdf) · [Benchmarks](#benchmarks)
 
 **Stop overlays and background bloat from hooking into your games. No background app, no tray icon, 100% reversible.**
