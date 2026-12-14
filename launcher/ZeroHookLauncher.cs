@@ -93,7 +93,7 @@ namespace ZeroHook
                 if (string.IsNullOrEmpty(scriptText))
                 {
                     if (!headless) CloseSplashSafe();
-                    ReportFatal("ZeroHook could not load its script resource.", headless);
+                    ReportFatal("ZeroHook \u306E\u30B9\u30AF\u30EA\u30D7\u30C8\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F\u3002", headless);
                     return 1;
                 }
 
@@ -104,6 +104,9 @@ namespace ZeroHook
                     runspace.ApartmentState = ApartmentState.STA;
                     runspace.ThreadOptions = PSThreadOptions.UseCurrentThread;
                     runspace.Open();
+                    string uiJson = Properties.Resources.UiStringsJa;
+                    if (uiJson == null) uiJson = "";
+                    runspace.SessionStateProxy.SetVariable("ZhEmbeddedUiStrings", uiJson);
 
                     using (PowerShell ps = PowerShell.Create())
                     {
@@ -130,7 +133,7 @@ namespace ZeroHook
             {
                 if (!headless) CloseSplashSafe();
                 WriteHostErrorLog(ex.ToString());
-                ReportFatal("ZeroHook failed to start: " + ex.Message, headless);
+                ReportFatal("ZeroHook \u3092\u8D77\u52D5\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F: " + ex.Message, headless);
                 return 1;
             }
             finally
@@ -343,6 +346,11 @@ namespace ZeroHook
             {
                 get { return ResourceManager.GetObject("AppIcon", CultureInfo.InvariantCulture) as byte[]; }
             }
+
+            internal static string UiStringsJa
+            {
+                get { return ResourceManager.GetString("UiStringsJa", CultureInfo.InvariantCulture); }
+            }
         }
     }
 
@@ -461,7 +469,7 @@ namespace ZeroHook
                 var textPrimary = FrozenBrush(0xFF, 0xFF, 0xFF);
                 var textMuted = FrozenBrush(0xA1, 0xA1, 0xAA);
                 var textVersion = FrozenBrush(0x71, 0x71, 0x7A);
-                var uiFont = new FontFamily("Segoe UI");
+                var uiFont = new FontFamily("Yu Gothic UI, Meiryo, Segoe UI");
 
                 var root = new Grid();
                 root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(2) });
@@ -519,7 +527,7 @@ namespace ZeroHook
                 textCol.Children.Add(titleRow);
                 textCol.Children.Add(new TextBlock
                 {
-                    Text = "Starting...",
+                    Text = "\u8D77\u52D5\u3057\u3066\u3044\u307E\u3059...",
                     FontFamily = uiFont,
                     FontSize = 12,
                     Foreground = textMuted,
